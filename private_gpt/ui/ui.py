@@ -32,7 +32,7 @@ THIS_DIRECTORY_RELATIVE = Path(__file__).parent.relative_to(PROJECT_ROOT_PATH)
 # Should be "private_gpt/ui/avatar-bot.ico"
 AVATAR_BOT = THIS_DIRECTORY_RELATIVE / "avatar-bot.ico"
 
-UI_TAB_TITLE = "My Private GPT"
+UI_TAB_TITLE = "TechHub GPT"
 
 SOURCES_SEPARATOR = "<hr>Sources: \n"
 
@@ -390,7 +390,8 @@ class PrivateGptUi:
             ".footer-zylon-ico { height: 20px; margin-left: 5px; background-color: antiquewhite; border-radius: 2px; }",
         ) as blocks:
             with gr.Row():
-                gr.HTML(f"<div class='logo'/><img src={logo_svg} alt=PrivateGPT></div")
+                gr.HTML( f""" <div style='display:flex; justify-content:center; align-items:center; height:100px; border:1px solid black;'> <img src='{logo_svg}' alt='TechHub GPT' style='height:72px; width:auto;' /> </div> """)
+
 
             with gr.Row(equal_height=False):
                 with gr.Column(scale=3):
@@ -565,7 +566,7 @@ class PrivateGptUi:
                 avatar_byte = AVATAR_BOT.read_bytes()
                 f_base64 = f"data:image/png;base64,{base64.b64encode(avatar_byte).decode('utf-8')}"
                 gr.HTML(
-                    f"<div class='footer'><a class='footer-zylon-link' href='https://zylon.ai/'>Maintained by Zylon <img class='footer-zylon-ico' src='{f_base64}' alt=Zylon></a></div>"
+                    f"<div class='footer'><a class='footer-zylon-link' href='https://nttdata.com'>Maintained by TechHub Team <img class='footer-zylon-ico' src='{f_base64}' alt=TechHub></a></div>"
                 )
 
         return blocks

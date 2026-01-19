@@ -13,6 +13,7 @@ services:
       context: .
       dockerfile: Dockerfile.ollama
     volumes:
+      - ./private_gpt:/home/worker/app/private_gpt
       - ./local_data:/home/worker/app/local_data
     ports:
       - "8001:8001"
@@ -21,7 +22,7 @@ services:
       PGPT_PROFILES: docker
       PGPT_MODE: ollama
       PGPT_EMBED_MODE: ollama
-      PGPT_OLLAMA_API_BASE: http://ollama:11434
+      PGPT_OLLAMA_API_BASE: http://ollama-cpu:11434
       HF_TOKEN: ${HF_TOKEN:-}
     profiles:
       - ""
@@ -62,7 +63,7 @@ services:
   ollama:
     image: traefik:v2.10
     healthcheck:
-      test: ["CMD", "sh", "-c", "wget -q --spider http://ollama:11434 || exit 1"]
+      test: ["CMD", "sh", "-c", "wget -q --spider http://ollama-cpu:11434 || exit 1"]
       interval: 10s
       retries: 3
       start_period: 5s
@@ -73,11 +74,11 @@ services:
       - "--providers.file.filename=/etc/router.yml"
       - "--log.level=ERROR"
       - "--api.insecure=true"
-      - "--providers.docker=true"
-      - "--providers.docker.exposedbydefault=false"
+     # - "--providers.docker=true"
+     # - "--providers.docker.exposedbydefault=false"
       - "--entrypoints.web.address=:11434"
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:ro
+     # - /var/run/docker.sock:/var/run/docker.sock:ro
       - ./.docker/router.yml:/etc/router.yml:ro
     extra_hosts:
       - "host.docker.internal:host-gateway"
